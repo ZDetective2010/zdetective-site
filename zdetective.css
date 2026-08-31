@@ -100,12 +100,14 @@ button {
 .showcase-card,
 .profile-panel {
   position: relative;
-  background: rgba(15, 19, 26, 0.52);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 24px 60px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.04);
+  background: rgba(15, 19, 26, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 18px 44px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.03);
   transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
 }
 
 .float-card:hover,
@@ -120,8 +122,8 @@ button {
 .showcase-card:hover,
 .profile-panel:hover {
   transform: translateY(-8px) scale(1.01);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(110, 168, 254, 0.2);
-  border-color: rgba(128, 240, 210, 0.24);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(110, 168, 254, 0.18);
+  border-color: rgba(128, 240, 210, 0.22);
 }
 
 .float-card::before,
@@ -139,8 +141,24 @@ button {
   position: absolute;
   inset: 1px;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02), rgba(110,168,254,0.04));
+  background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02), rgba(110,168,254,0.04));
   pointer-events: none;
+  z-index: 0;
+}
+
+.float-card > *,
+.nav > *,
+.btn > *,
+.skill-card > *,
+.project-card > *,
+.about-card > *,
+.about-highlights > *,
+.contact-box > *,
+.timeline-item > *,
+.showcase-card > *,
+.profile-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 .nav {
@@ -153,6 +171,21 @@ button {
   border-radius: 18px;
   margin-top: 1rem;
   animation: floatSlow 9s ease-in-out infinite;
+}
+
+.nav-links,
+.hero-copy,
+.hero-actions,
+.mini-stats,
+.about-card,
+.about-highlights,
+.skill-card,
+.project-card,
+.contact-links,
+.timeline-item,
+.profile-panel,
+.showcase-card {
+  transform: translate3d(0, 0, 0);
 }
 
 .logo {
