@@ -1,0 +1,468 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>zu_na_ed_26 | Profile Preview</title>
+    <meta
+      name="description"
+      content="Dark forest-inspired Instagram profile preview for zu_na_ed_26."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      :root {
+        --bg-deep: #08110d;
+        --bg-mid: #0d1712;
+        --text: #f2f6f0;
+        --muted: #bdc9b7;
+        --line: rgba(171, 209, 153, 0.15);
+        --green: #9bcf8b;
+        --green-soft: #dfead1;
+        --gold: #dcbc75;
+        --shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Inter", sans-serif;
+        background:
+          radial-gradient(
+            circle at 12% 12%,
+            rgba(155, 207, 139, 0.14),
+            transparent 22%
+          ),
+          radial-gradient(
+            circle at 86% 18%,
+            rgba(220, 188, 117, 0.08),
+            transparent 22%
+          ),
+          linear-gradient(180deg, #050b09 0%, #0b140f 38%, #090f0d 100%);
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .container {
+        width: min(820px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      .forest-rail {
+        position: fixed;
+        top: 0;
+        right: 1rem;
+        width: 260px;
+        height: 100vh;
+        pointer-events: none;
+        opacity: 0.9;
+        z-index: 0;
+      }
+
+      .tree-column {
+        position: absolute;
+        inset: 0;
+      }
+
+      .branch,
+      .canopy {
+        position: absolute;
+        display: block;
+        background: linear-gradient(
+          180deg,
+          rgba(72, 96, 70, 0.9),
+          rgba(18, 28, 19, 0.96)
+        );
+        box-shadow: inset 0 0 18px rgba(181, 218, 158, 0.08);
+      }
+
+      .branch {
+        width: 12px;
+        border-radius: 20px;
+      }
+
+      .branch-left {
+        left: 86px;
+        bottom: 70px;
+        height: 330px;
+        transform: rotate(18deg);
+      }
+
+      .branch-mid {
+        left: 122px;
+        bottom: 42px;
+        height: 360px;
+      }
+
+      .branch-right {
+        left: 160px;
+        bottom: 105px;
+        height: 290px;
+        transform: rotate(-22deg);
+      }
+
+      .canopy {
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 35% 30%,
+          rgba(150, 204, 120, 0.8),
+          rgba(42, 68, 48, 0.96) 42%,
+          rgba(18, 28, 19, 0.98) 72%
+        );
+      }
+
+      .canopy-one {
+        width: 230px;
+        height: 160px;
+        right: 18px;
+        top: 120px;
+      }
+      .canopy-two {
+        width: 205px;
+        height: 150px;
+        right: 120px;
+        top: 72px;
+      }
+      .canopy-three {
+        width: 175px;
+        height: 132px;
+        right: 18px;
+        top: 36px;
+      }
+      .canopy-four {
+        width: 120px;
+        height: 110px;
+        right: 150px;
+        top: 170px;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        background: rgba(8, 13, 9, 0.6);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 60px;
+      }
+
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 29px;
+        height: 29px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--green), var(--gold));
+        color: #07110d;
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .brand-name {
+        font-size: 0.96rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .topbar-actions button {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+      }
+
+      .profile-page {
+        position: relative;
+        z-index: 1;
+        padding: 2.2rem 0 4rem;
+      }
+
+      .profile-shell {
+        max-width: 820px;
+        margin: 0 auto;
+      }
+
+      .profile-card {
+        background: rgba(14, 22, 18, 0.72);
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        box-shadow: var(--shadow);
+        padding: 1.6rem 1.5rem 1.25rem;
+      }
+
+      .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+
+      .profile-title-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .profile-title-row h1 {
+        margin: 0;
+        font-size: clamp(1.7rem, 2vw, 2.3rem);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+
+      .pill-button {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .pill-muted {
+        background: rgba(151, 185, 132, 0.08);
+      }
+
+      .pill-main {
+        background: linear-gradient(
+          135deg,
+          rgba(125, 171, 102, 0.22),
+          rgba(220, 188, 117, 0.12)
+        );
+      }
+
+      .icon-button {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      .icon-button svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+
+      .stats-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.7rem;
+        margin-bottom: 1.1rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .stats-row strong {
+        color: var(--text);
+      }
+
+      .bio-box {
+        color: var(--text);
+        font-size: 0.98rem;
+      }
+
+      .real-name {
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .bio-role {
+        margin: 0.15rem 0 0;
+        color: var(--green-soft);
+      }
+
+      .bio-text {
+        margin: 0.7rem 0 0.5rem;
+        color: var(--muted);
+      }
+
+      .bio-box a {
+        color: var(--green-soft);
+        font-weight: 600;
+      }
+
+      .site-footer {
+        position: relative;
+        z-index: 1;
+        padding-bottom: 1.4rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: center;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 720px) {
+        .forest-rail {
+          display: none;
+        }
+
+        .profile-title-row {
+          justify-content: center;
+        }
+
+        .stats-row {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="forest-rail" aria-hidden="true">
+      <div class="tree-column">
+        <span class="branch branch-left"></span>
+        <span class="branch branch-mid"></span>
+        <span class="branch branch-right"></span>
+        <span class="canopy canopy-one"></span>
+        <span class="canopy canopy-two"></span>
+        <span class="canopy canopy-three"></span>
+        <span class="canopy canopy-four"></span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container topbar">
+        <div class="topbar-left">
+          <span class="brand-mark">Z</span>
+          <span class="brand-name">zu_na_ed_26</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" aria-label="Create">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <button type="button" aria-label="Notifications">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="profile-page">
+      <section class="profile-shell container">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-title-row">
+              <h1>zu_na_ed_26</h1>
+              <button class="pill-button pill-muted" type="button">
+                Following
+              </button>
+              <button class="pill-button pill-main" type="button">
+                Message
+              </button>
+              <button
+                class="pill-button icon-button"
+                type="button"
+                aria-label="More actions"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="1.5"></circle>
+                  <circle cx="6" cy="12" r="1.5"></circle>
+                  <circle cx="18" cy="12" r="1.5"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <span><strong>1</strong> post</span>
+            <a
+              href="https://www.instagram.com/zu_na_ed_26"
+              target="_blank"
+              rel="noreferrer"
+              ><strong>4,673</strong> followers</a
+            >
+            <a
+              href="https://www.instagram.com/zu_na_ed_26"
+              target="_blank"
+              rel="noreferrer"
+              ><strong>468</strong> following</a
+            >
+          </div>
+
+          <div class="bio-box">
+            <p class="real-name">Kazi ZuNæ(。•_•)D</p>
+            <p class="bio-role">Entrepreneur</p>
+            <p class="bio-text">
+              🌎<br />
+              🕳️ 🇵🇸🍉 𝗟𝗶𝗯𝗿𝗲 𝗣𝗮𝗹𝗲𝘀𝘁𝗶𝗻𝗮 ✌️🏳️<br />
+              "لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ"
+            </p>
+            <a
+              href="https://guns.lol/zdetective"
+              target="_blank"
+              rel="noreferrer"
+              >guns.lol/zdetective and 1 more</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; <span id="year">2026</span> ZDetective</p>
+      </div>
+    </footer>
+  </body>
+</html>
