@@ -34,6 +34,19 @@ body {
   color: var(--text);
   font-family: "Inter", sans-serif;
   line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(110, 168, 254, 0.13), transparent 18%),
+    radial-gradient(circle at 80% 0%, rgba(128, 240, 210, 0.12), transparent 20%),
+    radial-gradient(circle at 50% 80%, rgba(31, 111, 229, 0.1), transparent 30%);
+  pointer-events: none;
+  z-index: -1;
 }
 
 img {
@@ -75,12 +88,71 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
+.float-card,
+.nav,
+.btn,
+.skill-card,
+.project-card,
+.about-card,
+.about-highlights,
+.contact-box,
+.timeline-item,
+.showcase-card,
+.profile-panel {
+  position: relative;
+  background: rgba(15, 19, 26, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+}
+
+.float-card:hover,
+.nav:hover,
+.btn:hover,
+.skill-card:hover,
+.project-card:hover,
+.about-card:hover,
+.about-highlights:hover,
+.contact-box:hover,
+.timeline-item:hover,
+.showcase-card:hover,
+.profile-panel:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(110, 168, 254, 0.2);
+  border-color: rgba(128, 240, 210, 0.24);
+}
+
+.float-card::before,
+.nav::before,
+.btn::before,
+.skill-card::before,
+.project-card::before,
+.about-card::before,
+.about-highlights::before,
+.contact-box::before,
+.timeline-item::before,
+.showcase-card::before,
+.profile-panel::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02), rgba(110,168,254,0.04));
+  pointer-events: none;
+}
+
 .nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 76px;
   gap: 1rem;
+  padding: 0 1rem;
+  border-radius: 18px;
+  margin-top: 1rem;
+  animation: floatSlow 9s ease-in-out infinite;
 }
 
 .logo {
@@ -174,6 +246,7 @@ button {
 .btn {
   padding: 0.95rem 1.5rem;
   font-weight: 700;
+  animation: floatSlow 7s ease-in-out infinite;
 }
 
 .btn-primary {
@@ -487,6 +560,35 @@ button {
   }
 }
 
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatSoft {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.5deg);
+  }
+}
+
+.showcase-card,
+.skill-card,
+.project-card,
+.about-card,
+.about-highlights,
+.contact-box,
+.timeline-item,
+.profile-panel {
+  animation: floatSoft 10s ease-in-out infinite;
+}
+
 .section-heading {
   margin-bottom: 2rem;
 }
@@ -513,6 +615,16 @@ button {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: 0 22px 60px rgba(0,0,0,0.16);
+}
+
+.about-card,
+.about-highlights,
+.skill-card,
+.project-card,
+.contact-box,
+.timeline-item,
+.profile-panel {
+  overflow: hidden;
 }
 
 .about-card {
