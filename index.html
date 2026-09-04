@@ -21,59 +21,261 @@
       referrerpolicy="no-referrer"
     />
     <link rel="stylesheet" href="zdetective.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
   </head>
   <body>
     <header class="site-header">
-      <nav class="nav container" aria-label="Main navigation">
+      <nav
+        class="nav container float-card game-nav"
+        data-magnetic
+        aria-label="Main navigation"
+      >
         <a href="#home" class="logo">ZDetective</a>
-        <div class="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
+        <div class="nav-links game-menu">
+          <a href="#home" aria-current="page">Home</a>
+          <a href="game.html">Games</a>
         </div>
-        <a class="nav-cta" href="#contact">Let’s Connect</a>
+        <a class="nav-cta" href="game.html">Play Games</a>
       </nav>
     </header>
 
     <main>
+      <div class="cursor-particles" aria-hidden="true"></div>
+
+      <!--SECT 1 FLOAT CARD  -->
+
       <section id="home" class="hero section">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Creative developer • activist • digital storyteller</p>
-            <h1>Building bold digital experiences with purpose.</h1>
-            <p class="lead">
-              I’m Kazi Zunaed — a designer, developer, and creator who blends
-              creativity, storytelling, and activism into modern digital work.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects">View Projects</a>
-              <a class="btn btn-secondary" href="#contact">Hire Me</a>
+            <div class="game-intro-panel float-card" data-magnetic>
+              <div class="game-intro-header">
+                <span class="mission-tag">Mission briefing</span>
+                <span class="status-tag">Online</span>
+              </div>
+
+              <div class="game-level-row">
+                <span class="level-pill">Lvl 01</span>
+                <span class="mode-pill">Creative mode</span>
+              </div>
+
+              <p class="eyebrow">Unemployed • Recist • Dih Dealer</p>
+              <h1>Enter the world of ZDetective.</h1>
+              <p class="lead">Am Zun and i g00n🥵🥵</p>
+
+              <div class="boot-bar-wrap">
+                <div class="boot-bar-labels">
+                  <span>System load</span>
+                  <span>87%</span>
+                </div>
+                <div class="boot-bar">
+                  <span></span>
+                </div>
+              </div>
+
+              <div class="hero-actions">
+                <a
+                  class="btn btn-primary float-card"
+                  data-magnetic
+                  href="game.html"
+                  >Start Journey</a
+                >
+                <a
+                  class="btn btn-secondary float-card"
+                  data-magnetic
+                  href="#contact"
+                  >Dab me👋</a
+                >
+              </div>
             </div>
+
+            <!--SECT 2 KEY STATS  -->
+
             <ul class="mini-stats" aria-label="Key stats">
               <li>
-                <strong>4.6K+</strong>
-                <span>Followers</span>
+                <strong>1B+</strong>
+                <span>G00ners</span>
               </li>
               <li>
                 <strong>40+</strong>
-                <span>Creative ideas</span>
+                <span>Creative diddeas</span>
               </li>
               <li>
                 <strong>100%</strong>
-                <span>Driven by vision</span>
+                <span>Driven by eip=stein</span>
               </li>
             </ul>
           </div>
 
+          <!--SECT 3 PROFILE SHOWCASE  -->
+
           <div class="hero-visual" aria-label="Profile showcase">
-            <div class="showcase-card">
-              <div class="pulse-ring ring-one"></div>
-              <div class="pulse-ring ring-two"></div>
-              <div class="profile-avatar-large"></div>
+            <div class="showcase-card float-card game-console" data-magnetic>
+              <div class="console-header">
+                <span class="console-dot green"></span>
+                <span class="console-dot amber"></span>
+                <span class="console-dot red"></span>
+              </div>
+
+              <div class="console-screen">
+                <div class="screen-meta">
+                  <span>Player ID</span>
+                  <strong>@zu_na_ed_26</strong>
+                </div>
+                <div class="avatar-shell">
+                  <!-- <div class="profile-avatar-large"></div> -->
+                </div>
+                <div class="screen-badges">
+                  <span>Flux</span>
+                  <span>Story</span>
+                  <span>Identity</span>
+                </div>
+              </div>
+
               <div class="badge badge-top">Available</div>
-              <div class="badge badge-bottom">@zu_na_ed_26</div>
+              <div class="badge badge-bottom">Live build</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="spotlight" class="insta-spotlight section">
+        <div class="container spotlight-wrap float-card" data-magnetic>
+          <div class="profile-panel float-card" data-magnetic>
+            <header class="topbar">
+              <div class="topbar-inner">
+                <div class="brand-wrap">
+                  <span class="brand">Instagram</span>
+                </div>
+
+                <div class="header-actions">
+                  <button
+                    class="login-btn"
+                    type="button"
+                    onclick="
+                      window.open(
+                        'https://www.instagram.com/zu_na_ed_26',
+                        '_blank',
+                      )
+                    "
+                  >
+                    Follow
+                  </button>
+                  <button
+                    class="sign-btn"
+                    type="button"
+                    onclick="
+                      window.open(
+                        'https://www.instagram.com/direct/t/17849730368985923/',
+                        '_blank',
+                      )
+                    "
+                  >
+                    Message
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            <main class="profile-card">
+              <div class="profile-header">
+                <div class="avatar-wrap" aria-label="Profile picture">
+                  <div class="profile-avatar">
+                    <div class="avatar-glow"></div>
+                  </div>
+                </div>
+
+                <div class="profile-main">
+                  <div class="username-line">
+                    <h1>zu_na_ed_26</h1>
+                  </div>
+
+                  <div class="stats-row">
+                    <a
+                      href="https://www.instagram.com/zu_na_ed_26#"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <strong>4,672</strong> followers
+                    </a>
+                    <a
+                      href="https://www.instagram.com/zu_na_ed_26#"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <strong>468</strong> following
+                    </a>
+                  </div>
+
+                  <div class="bio-box">
+                    <p class="real-name">Kazi ZuNæ(。•_•)D</p>
+                    <p class="bio-line">🌎</p>
+                    <p class="bio-line">🕳️ 🇵🇸🍉 𝗟𝗶𝗯𝗿𝗲 𝗽𝗮𝗹𝗲𝘀𝘁𝗶𝗻𝗮✌️🏳️</p>
+                    <p class="quote">
+                      "لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ
+                      ٱلظَّٰلِمِينَ" —Al-Anbiya(21:87)
+                    </p>
+                    <a
+                      href="https://guns.lol/zdetective"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      guns.lol/zdetective and 1 more
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+      </section>
+
+      <section id="playground" class="section muted-section">
+        <div class="container">
+          <div class="playground-shell float-card" data-magnetic>
+            <div class="playground-copy">
+              <p class="eyebrow">Playground</p>
+              <h2>Arcade chaos. The snake breaks out.</h2>
+              <p class="live-copy">
+                The cabinet wakes up, the snake slips out, and every apple on
+                the page becomes a prize.
+              </p>
+            </div>
+
+            <div class="game-panel">
+              <div class="game-ui">
+                <div class="score-pill">
+                  <span>Score</span>
+                  <strong id="snake-score">0</strong>
+                </div>
+                <button
+                  id="snake-reset"
+                  class="small-btn"
+                  type="button"
+                  data-magnetic
+                >
+                  Start run
+                </button>
+              </div>
+              <div
+                id="snake-arena"
+                class="snake-arena"
+                aria-label="Arcade snake game"
+              >
+                <div class="arcade-box" aria-hidden="true">
+                  <span class="arcade-box-label">ARCADE</span>
+                  <span class="arcade-box-dot"></span>
+                </div>
+                <div
+                  id="snake-board"
+                  class="snake-board"
+                  aria-live="polite"
+                ></div>
+                <div
+                  id="snake-apple"
+                  class="snake-apple"
+                  aria-hidden="true"
+                ></div>
+              </div>
             </div>
           </div>
         </div>
@@ -82,47 +284,40 @@
       <section id="about" class="section">
         <div class="container">
           <div class="section-heading">
-            <p class="eyebrow">About Me</p>
-            <h2>Designing with heart, code, and intention.</h2>
+            <p class="eyebrow">Profile</p>
+            <h2>Choose your mode.</h2>
           </div>
 
           <div class="about-grid">
-            <div class="about-card">
+            <div class="about-card float-card game-card" data-magnetic>
+              <span class="game-rank">LVL 01</span>
+              <h3>Story Mode</h3>
               <p>
-                I’m a digital creator who believes the internet should feel human,
-                expressive, and meaningful. My work blends visual identity,
-                front-end design, and storytelling into experiences that actually
-                connect with people.
+                A creative internet identity built on chaos, curiosity, and
+                visual storytelling that feels alive instead of static.
               </p>
-              <p>
-                From profile branding to creative concepts, I enjoy building work
-                that reflects personality, values, and vision — especially when
-                it carries a strong message and a bold aesthetic.
-              </p>
+              <ul class="game-list">
+                <li>Driven by vision</li>
+                <li>Built for reaction</li>
+                <li>Made to spark curiosity</li>
+              </ul>
             </div>
 
-            <div class="about-highlights">
-              <div class="highlight-item">
-                <span class="icon"><i class="fa-solid fa-pen-ruler"></i></span>
-                <div>
-                  <h3>Brand & Visual Design</h3>
-                  <p>Bold layouts, identity systems, and creative direction.</p>
-                </div>
+            <div class="about-highlights float-card game-card" data-magnetic>
+              <span class="game-rank">Stats</span>
+              <h3>Player Loadout</h3>
+              <div class="game-pills">
+                <span>Creative</span>
+                <span>Fast</span>
+                <span>Bold</span>
+                <span>Unfiltered</span>
+                <span>Visual</span>
+                <span>Weird</span>
               </div>
-              <div class="highlight-item">
-                <span class="icon"><i class="fa-solid fa-code"></i></span>
-                <div>
-                  <h3>Front-end Development</h3>
-                  <p>Responsive websites and interactive digital experiences.</p>
-                </div>
-              </div>
-              <div class="highlight-item">
-                <span class="icon"><i class="fa-solid fa-bullhorn"></i></span>
-                <div>
-                  <h3>Creative Strategy</h3>
-                  <p>Message-first work that blends purpose with presentation.</p>
-                </div>
-              </div>
+              <p style="margin-top: 1rem">
+                No boring intro. Just expressive digital energy, strong ideas,
+                and a strange little spark of internet magic.
+              </p>
             </div>
           </div>
         </div>
@@ -131,41 +326,45 @@
       <section id="skills" class="section muted-section">
         <div class="container">
           <div class="section-heading">
-            <p class="eyebrow">Skills</p>
-            <h2>Tools, creative strengths, and core capabilities.</h2>
+            <p class="eyebrow">Skill Tree</p>
+            <h2>Unlock the right abilities.</h2>
           </div>
 
           <div class="skills-grid">
-            <div class="skill-card">
+            <div class="skill-card float-card game-card" data-magnetic>
+              <span class="game-rank">Power 01</span>
               <h3>Design</h3>
-              <ul>
-                <li>UI/UX design</li>
+              <ul class="game-list">
+                <li>UI/UX energy</li>
                 <li>Brand identity</li>
-                <li>Creative mockups</li>
+                <li>Visual chaos control</li>
               </ul>
             </div>
-            <div class="skill-card">
-              <h3>Development</h3>
-              <ul>
-                <li>HTML & CSS</li>
-                <li>JavaScript</li>
-                <li>Responsive web builds</li>
+            <div class="skill-card float-card game-card" data-magnetic>
+              <span class="game-rank">Power 02</span>
+              <h3>Code</h3>
+              <ul class="game-list">
+                <li>HTML + CSS</li>
+                <li>JavaScript motion</li>
+                <li>Interactive builds</li>
               </ul>
             </div>
-            <div class="skill-card">
+            <div class="skill-card float-card game-card" data-magnetic>
+              <span class="game-rank">Power 03</span>
               <h3>Creative</h3>
-              <ul>
+              <ul class="game-list">
                 <li>Storytelling</li>
                 <li>Visual direction</li>
-                <li>Personal branding</li>
+                <li>Identity experiments</li>
               </ul>
             </div>
-            <div class="skill-card">
+            <div class="skill-card float-card game-card" data-magnetic>
+              <span class="game-rank">Power 04</span>
               <h3>Strategy</h3>
-              <ul>
-                <li>Digital presence</li>
-                <li>Content positioning</li>
-                <li>Audience growth</li>
+              <ul class="game-list">
+                <li>Audience vibe</li>
+                <li>Signal over noise</li>
+                <li>Purposeful presence</li>
               </ul>
             </div>
           </div>
@@ -175,47 +374,47 @@
       <section id="projects" class="section">
         <div class="container">
           <div class="section-heading">
-            <p class="eyebrow">Projects</p>
-            <h2>Selected work and concept builds.</h2>
+            <p class="eyebrow">Mission Board</p>
+            <h2>Current quests and experiments.</h2>
           </div>
 
           <div class="projects-grid">
-            <article class="project-card">
-              <div class="project-tag">Portfolio</div>
-              <h3>ZDetective personal brand</h3>
+            <article class="project-card float-card game-card" data-magnetic>
+              <div class="game-rank">Quest 01</div>
+              <h3>Bubble Drift</h3>
               <p>
-                A dark, modern identity experience built for a personal online
-                presence with profile-first storytelling and sharp visual impact.
+                A playful interaction loop built to keep visitors curious and
+                engaged with motion, glow, and button-based energy.
               </p>
               <div class="project-links">
-                <a href="https://zdetective.vercel.app/" target="_blank" rel="noreferrer">Live</a>
-                <a href="https://github.com/ZDetective2010/zdetective-site" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="#playground">Play</a>
+                <a href="#home">Start</a>
               </div>
             </article>
 
-            <article class="project-card">
-              <div class="project-tag">Creative</div>
-              <h3>Digital activism / message design</h3>
+            <article class="project-card float-card game-card" data-magnetic>
+              <div class="game-rank">Quest 02</div>
+              <h3>Identity Pulse</h3>
               <p>
-                Visual concepts shaped around purpose, identity, and impact — made
-                to speak clearly and boldly across digital platforms.
+                A dark, expressive personal brand that turns creative intent
+                into a memorable visual experience.
               </p>
               <div class="project-links">
-                <a href="https://guns.lol/zdetective" target="_blank" rel="noreferrer">Profile</a>
-                <a href="#contact">Discuss</a>
+                <a href="#spotlight">View</a>
+                <a href="#contact">Reach</a>
               </div>
             </article>
 
-            <article class="project-card">
-              <div class="project-tag">Web</div>
-              <h3>Personal web presence</h3>
+            <article class="project-card float-card game-card" data-magnetic>
+              <div class="game-rank">Quest 03</div>
+              <h3>Neon Signal</h3>
               <p>
-                Future-ready portfolio work focused on clean sections, strong CTA
-                flow, and mobile-friendly presentation for personal branding.
+                An experimental web presence designed to feel cinematic,
+                thoughtful, and intentionally weird in the best way.
               </p>
               <div class="project-links">
-                <a href="#home">Home</a>
-                <a href="#contact">Reach out</a>
+                <a href="#about">Load</a>
+                <a href="#contact">Deploy</a>
               </div>
             </article>
           </div>
@@ -230,25 +429,32 @@
           </div>
 
           <div class="timeline">
-            <div class="timeline-item">
+            <div class="timeline-item float-card" data-magnetic>
               <span class="dot"></span>
               <div>
                 <h3>Creative direction</h3>
-                <p>Turning ideas into visuals that feel personal and memorable.</p>
+                <p>
+                  Turning ideas into visuals that feel personal and memorable.
+                </p>
               </div>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item float-card" data-magnetic>
               <span class="dot"></span>
               <div>
                 <h3>Web design</h3>
-                <p>Clean layouts, digital clarity, and identity-driven structure.</p>
+                <p>
+                  Clean layouts, digital clarity, and identity-driven structure.
+                </p>
               </div>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item float-card" data-magnetic>
               <span class="dot"></span>
               <div>
                 <h3>Purpose-led branding</h3>
-                <p>Building content and presence around message, values, and story.</p>
+                <p>
+                  Building content and presence around message, values, and
+                  story.
+                </p>
               </div>
             </div>
           </div>
@@ -256,20 +462,32 @@
       </section>
 
       <section id="contact" class="section contact-section">
-        <div class="container contact-box">
+        <div class="container contact-box float-card" data-magnetic>
           <div>
             <p class="eyebrow">Contact</p>
             <h2>Let’s build something meaningful.</h2>
           </div>
 
           <div class="contact-links">
-            <a href="https://www.instagram.com/zu_na_ed_26" target="_blank" rel="noreferrer">
+            <a
+              href="https://www.instagram.com/zu_na_ed_26"
+              target="_blank"
+              rel="noreferrer"
+            >
               <i class="fa-brands fa-instagram"></i> Instagram
             </a>
-            <a href="https://www.instagram.com/direct/t/17849730368985923/" target="_blank" rel="noreferrer">
+            <a
+              href="https://www.instagram.com/direct/t/17849730368985923/"
+              target="_blank"
+              rel="noreferrer"
+            >
               <i class="fa-solid fa-message"></i> Message
             </a>
-            <a href="https://guns.lol/zdetective" target="_blank" rel="noreferrer">
+            <a
+              href="https://guns.lol/zdetective"
+              target="_blank"
+              rel="noreferrer"
+            >
               <i class="fa-solid fa-link"></i> ZDetective
             </a>
           </div>
@@ -283,7 +501,7 @@
         <div class="footer-links">
           <a href="#home">Home</a>
           <a href="#about">About</a>
-          <a href="#projects">Projects</a>
+          <a href="#projects">Mission board</a>
           <a href="#contact">Contact</a>
         </div>
       </div>

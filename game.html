@@ -1,0 +1,1549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZDetective | Game Lounge</title>
+    <meta
+      name="description"
+      content="Playfully designed arcade page for ZDetective games and mini challenges."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="zdetective.css" />
+    <style>
+      :root {
+        --panel-strong: rgba(12, 17, 24, 0.96);
+        --panel-soft: rgba(17, 23, 31, 0.8);
+        --line-soft: rgba(255, 255, 255, 0.08);
+      }
+
+      body {
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(110, 168, 254, 0.2),
+            transparent 24%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(128, 240, 210, 0.18),
+            transparent 28%
+          ),
+          linear-gradient(180deg, #04070d 0%, #090d14 100%);
+      }
+
+      .game-page {
+        padding-bottom: 5rem;
+      }
+
+      .game-hero {
+        padding-top: 5rem;
+      }
+
+      .game-hero-inner {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .game-hero-copy {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .game-hero-copy h1 {
+        font-size: clamp(2.8rem, 4vw, 5rem);
+        line-height: 0.96;
+        letter-spacing: -0.07em;
+      }
+
+      .game-hero-copy p {
+        color: var(--muted);
+        max-width: 620px;
+        font-size: 1.05rem;
+      }
+
+      .game-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 0.5rem;
+      }
+
+      .game-panel {
+        position: relative;
+        min-height: 420px;
+        padding: 1.2rem;
+        border-radius: 28px;
+        background: linear-gradient(
+          160deg,
+          rgba(110, 168, 254, 0.12),
+          rgba(12, 18, 24, 0.96)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      .game-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.02) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+        pointer-events: none;
+      }
+
+      .panel-top {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .signal {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .signal span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: block;
+      }
+
+      .signal span:nth-child(1) {
+        background: #80f0d2;
+      }
+      .signal span:nth-child(2) {
+        background: #ffcf66;
+      }
+      .signal span:nth-child(3) {
+        background: #ff5d73;
+      }
+
+      .panel-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .panel-badges span {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 999px;
+        padding: 0.4rem 0.7rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .terminal-screen {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 1rem;
+        min-height: 300px;
+        padding: 1rem;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(4, 8, 12, 0.88);
+      }
+
+      .screen-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        color: var(--muted);
+        font-size: 0.74rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .console-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .console-stat {
+        padding: 0.8rem 0.7rem;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .console-stat span {
+        display: block;
+        color: var(--subtle);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .console-stat strong {
+        display: block;
+        margin-top: 0.45rem;
+        font-size: 1.4rem;
+        letter-spacing: -0.05em;
+      }
+
+      .arcade-shell {
+        position: relative;
+        padding: 1.5rem;
+        border-radius: 28px;
+        background: rgba(10, 14, 21, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.2);
+      }
+
+      .arcade-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .arcade-header h2 {
+        font-size: clamp(2rem, 2.8vw, 2.8rem);
+        letter-spacing: -0.06em;
+      }
+
+      .hud {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .score-box {
+        min-width: 112px;
+        display: grid;
+        gap: 0.2rem;
+        padding: 0.65rem 0.8rem;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .score-box span {
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .score-box strong {
+        font-size: 1.2rem;
+        letter-spacing: -0.05em;
+      }
+
+      .start-game-btn {
+        padding: 0.8rem 1.2rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #041b24;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .bubble-field {
+        position: relative;
+        height: 360px;
+        border-radius: 22px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(110, 168, 254, 0.12),
+            transparent 22%
+          ),
+          radial-gradient(
+            circle at 80% 0%,
+            rgba(128, 240, 210, 0.12),
+            transparent 28%
+          ),
+          rgba(5, 9, 15, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .bubble-field.snake-mode {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        border-radius: 0 !important;
+        border: none !important;
+        z-index: 25;
+        background: transparent;
+        pointer-events: none;
+      }
+
+      .bubble {
+        --bubble-size: 72px;
+        position: absolute;
+        width: var(--bubble-size);
+        height: var(--bubble-size);
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(255, 255, 255, 0.9),
+          rgba(110, 168, 254, 0.5) 34%,
+          rgba(31, 111, 229, 0.2) 68%,
+          rgba(9, 11, 20, 0.4) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow:
+          0 0 24px rgba(110, 168, 254, 0.22),
+          inset -12px -14px 22px rgba(10, 15, 25, 0.4),
+          inset 10px 10px 22px rgba(255, 255, 255, 0.18);
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 700;
+        font-size: 0.8rem;
+        cursor: pointer;
+        animation: bubbleFloat 5s ease-in-out infinite alternate;
+        transition:
+          transform 0.15s ease,
+          opacity 0.15s ease;
+      }
+
+      .bubble:hover {
+        transform: scale(1.08);
+      }
+
+      .game-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-top: 2rem;
+      }
+
+      .mini-game-card {
+        width: 100%;
+        padding: 1.5rem;
+        border-radius: 22px;
+        background: rgba(14, 20, 28, 0.88);
+        border: 1px solid var(--line-soft);
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.14);
+        appearance: none;
+        text-align: left;
+        color: inherit;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .mini-game-card.is-active {
+        border-color: rgba(128, 240, 210, 0.42);
+        box-shadow:
+          0 22px 60px rgba(0, 0, 0, 0.14),
+          0 0 0 1px rgba(128, 240, 210, 0.18),
+          0 0 18px rgba(110, 168, 254, 0.12);
+      }
+
+      .mini-game-card .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.42rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(110, 168, 254, 0.12);
+        border: 1px solid rgba(110, 168, 254, 0.2);
+        color: #dfeaff;
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .live-copy {
+        margin-top: 0.5rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+        max-width: 520px;
+      }
+
+      .mini-game-card h3 {
+        margin: 1rem 0 0.7rem;
+        font-size: 1.4rem;
+      }
+
+      .mini-game-card p {
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+
+      .mini-game-card a {
+        color: var(--primary-2);
+        font-weight: 700;
+      }
+
+      .memory-board {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+        width: min(98%, 320px);
+        margin: 1.2rem auto 0;
+      }
+
+      .memory-tile,
+      .color-pad,
+      .tap-target,
+      .dodge-target,
+      .rush-target {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .memory-tile {
+        width: 100%;
+        min-height: 88px;
+        font-size: 1.4rem;
+        transition:
+          transform 0.12s ease,
+          box-shadow 0.12s ease,
+          background 0.12s ease;
+      }
+
+      .memory-tile.active {
+        background: linear-gradient(
+          135deg,
+          rgba(110, 168, 254, 0.38),
+          rgba(128, 240, 210, 0.2)
+        );
+        box-shadow: 0 0 24px rgba(110, 168, 254, 0.3);
+        transform: scale(1.03);
+      }
+
+      .color-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+        width: min(100%, 320px);
+        margin: 1.2rem auto 0;
+      }
+
+      .color-pad {
+        min-height: 90px;
+        border-width: 2px;
+      }
+
+      .color-pad.target {
+        box-shadow: 0 0 18px currentColor;
+      }
+
+      .tap-target,
+      .dodge-target,
+      .rush-target {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        user-select: none;
+      }
+
+      .tap-target {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(255, 255, 255, 0.8),
+          rgba(128, 240, 210, 0.5) 30%,
+          rgba(31, 111, 229, 0.22) 70%,
+          rgba(9, 11, 20, 0.6) 100%
+        );
+        box-shadow: 0 0 20px rgba(128, 240, 210, 0.38);
+      }
+
+      .dodge-target,
+      .rush-target {
+        width: 86px;
+        height: 86px;
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          rgba(110, 168, 254, 0.38),
+          rgba(255, 105, 168, 0.2)
+        );
+        box-shadow: 0 0 24px rgba(255, 105, 168, 0.18);
+      }
+
+      .rush-target {
+        border-radius: 50%;
+      }
+
+      .field-label {
+        position: absolute;
+        inset: 1rem auto auto 1rem;
+        color: rgba(255, 255, 255, 0.8);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+      }
+
+      .snake-portal {
+        position: absolute;
+        left: 18px;
+        bottom: 18px;
+        width: 96px;
+        height: 96px;
+        border-radius: 22px 22px 26px 26px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: linear-gradient(180deg, rgba(16, 24, 33, 0.42), rgba(7, 11, 16, 0.26));
+        box-shadow: inset 0 0 0 1px rgba(110, 168, 254, 0.08), 0 0 24px rgba(110, 168, 254, 0.06);
+        z-index: 4;
+        display: grid;
+        place-items: center;
+        opacity: 0.18;
+      }
+
+      .bubble-field.snake-mode .snake-portal {
+        display: none;
+      }
+
+      .snake-portal::before {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #9ff7d6 0%, #74d9fa 40%, #7cb5ff 100%);
+        box-shadow: 0 0 20px rgba(128, 240, 210, 0.8);
+      }
+
+      .snake-portal-label {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.52rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .snake-board {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+
+      .snake-segment {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-radius: 7px;
+        background: linear-gradient(135deg, #9ef6da, #72aefe);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.18), 0 0 14px rgba(110, 168, 254, 0.15);
+      }
+
+      .snake-segment.head {
+        background: linear-gradient(135deg, #e8fff9, #c3ebff);
+        box-shadow: 0 0 20px rgba(128, 240, 210, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.25);
+      }
+
+      .snake-apple {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #fff7f5 0%, #ff8a8a 36%, #d51e46 100%);
+        box-shadow: 0 0 18px rgba(255, 120, 128, 0.45);
+      }
+
+      .snake-apple::before {
+        content: "";
+        position: absolute;
+        width: 5px;
+        height: 12px;
+        left: 6px;
+        top: -10px;
+        border-radius: 10px 10px 0 0;
+        background: linear-gradient(180deg, #9af0bc, #4ec77f);
+      }
+
+      .snake-game-over {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(4, 8, 12, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        z-index: 60;
+        pointer-events: auto;
+      }
+
+      .snake-game-over-box {
+        padding: 2rem 2.5rem;
+        border-radius: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: linear-gradient(180deg, rgba(15, 20, 28, 0.96), rgba(8, 12, 18, 0.96));
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45), 0 0 32px rgba(110, 168, 254, 0.2);
+        text-align: center;
+      }
+
+      .snake-game-over-box h3 {
+        margin-bottom: 0.5rem;
+        font-size: clamp(2rem, 3vw, 3.2rem);
+        letter-spacing: -0.06em;
+      }
+
+      .snake-game-over-box p {
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+
+      .snake-game-over-box button {
+        padding: 0.8rem 1.4rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #041a25;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      @keyframes bubbleFloat {
+        0% {
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          transform: translateY(-10px) scale(1.02);
+        }
+        100% {
+          transform: translateY(10px) scale(0.98);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .game-hero-inner,
+        .game-cards-grid {
+          grid-template-columns: 1fr;
+          display: grid;
+        }
+
+        .arcade-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .game-hero {
+          padding-top: 4rem;
+        }
+
+        .game-panel,
+        .arcade-shell {
+          padding: 1rem;
+        }
+
+        .hud {
+          width: 100%;
+        }
+
+        .score-box {
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav
+        class="nav container float-card game-nav"
+        data-magnetic
+        aria-label="Main navigation"
+      >
+        <a href="zdetective.html#home" class="logo">ZDetective</a>
+        <div class="nav-links game-menu">
+          <a href="zdetective.html#home">Home</a>
+          <a href="game.html" aria-current="page">Games</a>
+        </div>
+        <a class="nav-cta" href="zdetective.html#home">Back Home</a>
+      </nav>
+    </header>
+
+    <main class="game-page">
+      <section class="game-hero section">
+        <div class="container game-hero-inner">
+          <div class="game-hero-copy">
+            <p class="eyebrow">Arcade terminal</p>
+            <h1>Enter the game lounge.</h1>
+            <p>
+              This is the gamer side of the portfolio — tiny interactive loops,
+              neon energy, and quick wins designed to keep visitors hooked.
+            </p>
+            <div class="game-hero-actions">
+              <a
+                class="btn btn-primary float-card"
+                data-magnetic
+                href="#game-lounge"
+                >Launch Arcade</a
+              >
+              <a
+                class="btn btn-secondary float-card"
+                data-magnetic
+                href="zdetective.html#home"
+                >Back Home</a
+              >
+            </div>
+          </div>
+
+          <div class="game-panel float-card" data-magnetic>
+            <div class="panel-top">
+              <div class="signal" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="panel-badges">
+                <span>LIVE</span>
+                <span>NEON</span>
+              </div>
+            </div>
+
+            <div class="terminal-screen">
+              <div class="screen-row">
+                <span>Player</span>
+                <span>@zu_na_ed_26</span>
+              </div>
+
+              <div class="console-stats">
+                <div class="console-stat">
+                  <span>Level</span>
+                  <strong>01</strong>
+                </div>
+                <div class="console-stat">
+                  <span>Streak</span>
+                  <strong>12</strong>
+                </div>
+                <div class="console-stat">
+                  <span>XP</span>
+                  <strong>89%</strong>
+                </div>
+              </div>
+
+              <div class="screen-row">
+                <span>Mode</span>
+                <span>Creative Rush</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="game-lounge" class="section muted-section">
+        <div class="container">
+          <div class="arcade-shell">
+            <div class="arcade-header">
+              <div>
+                <p class="eyebrow">Live challenge</p>
+                <h2 id="liveGameTitle">Bubble Drift</h2>
+                <p id="liveGameCopy" class="live-copy">
+                  Pop the drifting neon orbs before the timer ends and stack
+                  your score.
+                </p>
+              </div>
+
+              <div class="hud">
+                <div class="score-box">
+                  <span>Score</span>
+                  <strong id="bubbleScore">0</strong>
+                </div>
+                <div class="score-box">
+                  <span>Timer</span>
+                  <strong id="bubbleTimer">30</strong>
+                </div>
+                <button id="startGame" class="start-game-btn" type="button">
+                  Start
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="bubbleField"
+              class="bubble-field"
+              aria-label="Bubble pop mini game"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Game deck</p>
+            <h2>Choose your next challenge.</h2>
+          </div>
+
+          <div class="game-cards-grid">
+            <button
+              type="button"
+              class="mini-game-card float-card is-active"
+              data-mode="snake"
+              data-game-name="Snake Portal"
+              data-game-copy="Guide the neon snake out of the arcade box, then chase apples across the whole game page."
+              data-magnetic
+            >
+              <span class="tag">Quest 01</span>
+              <h3>Snake Portal</h3>
+              <p>
+                Guide the neon snake out of the arcade box, then chase apples
+                across the whole game page.
+              </p>
+              <span>Spawn the run</span>
+            </button>
+
+            <button
+              type="button"
+              class="mini-game-card float-card"
+              data-mode="bubble"
+              data-game-name="Bubble Drift"
+              data-game-copy="Pop the drifting neon orbs before the timer ends and stack your score."
+              data-magnetic
+            >
+              <span class="tag">Quest 02</span>
+              <h3>Bubble Drift</h3>
+              <p>
+                Pop the drifting neon orbs before the timer ends and stack your
+                score.
+              </p>
+              <span>Play now</span>
+            </button>
+
+            <button
+              type="button"
+              class="mini-game-card float-card"
+              data-mode="memory"
+              data-game-name="Signal Memory"
+              data-game-copy="Follow the pattern chain and rebuild the pulse sequence like a digital memory test."
+              data-magnetic
+            >
+              <span class="tag">Quest 03</span>
+              <h3>Signal Memory</h3>
+              <p>
+                Follow the pattern chain and rebuild the pulse sequence like a
+                digital memory test.
+              </p>
+              <span>Load mode</span>
+            </button>
+
+            <button
+              type="button"
+              class="mini-game-card float-card"
+              data-mode="rush"
+              data-game-name="Neon Rush"
+              data-game-copy="Fast reaction challenge built for people who like motion, glow, and tiny bursts of dopamine."
+              data-magnetic
+            >
+              <span class="tag">Quest 03</span>
+              <h3>Neon Rush</h3>
+              <p>
+                Fast reaction challenge built for people who like motion, glow,
+                and tiny bursts of dopamine.
+              </p>
+              <span>Open arena</span>
+            </button>
+
+            <button
+              type="button"
+              class="mini-game-card float-card"
+              data-mode="tap"
+              data-game-name="Flux Tap"
+              data-game-copy="Keep tapping the right node while the pulse speeds up and the room starts blinking harder."
+              data-magnetic
+            >
+              <span class="tag">Quest 04</span>
+              <h3>Flux Tap</h3>
+              <p>
+                Keep tapping the right node while the pulse speeds up and the
+                room starts blinking harder.
+              </p>
+              <span>Try the rhythm</span>
+            </button>
+
+            <button
+              type="button"
+              class="mini-game-card float-card"
+              data-mode="color"
+              data-game-name="Color Match"
+              data-game-copy="Match the glowing color trail before it fades away; fast eyes, faster reflexes."
+              data-magnetic
+            >
+              <span class="tag">Quest 05</span>
+              <h3>Color Match</h3>
+              <p>
+                Match the glowing color trail before it fades away; fast eyes,
+                faster reflexes.
+              </p>
+              <span>Chase the hue</span>
+            </button>
+
+            <button
+              type="button"
+              class="mini-game-card float-card"
+              data-mode="chase"
+              data-game-name="Pixel Chase"
+              data-game-copy="A quick dodge-and-collect run built for short bursts of motion, score, and clean arcade energy."
+              data-magnetic
+            >
+              <span class="tag">Quest 06</span>
+              <h3>Pixel Chase</h3>
+              <p>
+                A quick dodge-and-collect run built for short bursts of motion,
+                score, and clean arcade energy.
+              </p>
+              <span>Enter run</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 ZDetective</span>
+        <div class="footer-links">
+          <a href="zdetective.html#home">Home</a>
+          <a href="game.html">Games</a>
+          <a href="zdetective.html#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const bubbleField = document.getElementById("bubbleField");
+      const bubbleScore = document.getElementById("bubbleScore");
+      const bubbleTimer = document.getElementById("bubbleTimer");
+      const startGameBtn = document.getElementById("startGame");
+      const liveGameTitle = document.getElementById("liveGameTitle");
+      const liveGameCopy = document.getElementById("liveGameCopy");
+      const gameCards = document.querySelectorAll(".mini-game-card");
+
+      let currentMode = "snake";
+      let score = 0;
+      let timer = 30;
+      let activeGame = false;
+      let spawnInterval = null;
+      let timerInterval = null;
+      let moveInterval = null;
+      let memorySequence = [];
+      let memoryIndex = 0;
+      let memoryBoard = [];
+      let colorTarget = null;
+      let colorPads = [];
+      let rushTimer = null;
+      let snakeInterval = null;
+      let snakeDirection = { x: 1, y: 0 };
+      let snake = [];
+      let snakeApple = null;
+      let snakePortal = null;
+      let snakeKeyHandler = null;
+
+      setActiveGame("Snake Portal", "Guide the neon snake out of the arcade box, then chase apples across the whole game page.");
+      startMode("snake");
+
+      function updateScore() {
+        bubbleScore.textContent = String(score);
+      }
+
+      function updateTimer() {
+        bubbleTimer.textContent = String(timer);
+      }
+
+      function setActiveGame(name, text) {
+        liveGameTitle.textContent = name;
+        liveGameCopy.textContent = text;
+
+        gameCards.forEach((card) => {
+          const active = card.dataset.gameName === name;
+          card.classList.toggle("is-active", active);
+        });
+      }
+
+      function clearGameTimers() {
+        clearInterval(spawnInterval);
+        clearInterval(timerInterval);
+        clearInterval(moveInterval);
+        clearInterval(snakeInterval);
+        clearTimeout(rushTimer);
+      }
+
+      function clearField() {
+        clearGameTimers();
+        if (snakeKeyHandler) {
+          document.removeEventListener("keydown", snakeKeyHandler);
+          snakeKeyHandler = null;
+        }
+        bubbleField.innerHTML = "";
+        bubbleField.classList.remove(
+          "game-memory",
+          "game-color",
+          "game-rush",
+          "game-tap",
+          "game-chase",
+          "snake-mode",
+        );
+      }
+
+      function endRound(message) {
+        activeGame = false;
+        clearGameTimers();
+        if (snakeKeyHandler) {
+          document.removeEventListener("keydown", snakeKeyHandler);
+          snakeKeyHandler = null;
+        }
+
+        if (currentMode === "snake") {
+          const overlay = document.createElement("div");
+          overlay.className = "snake-game-over";
+          overlay.innerHTML = `
+            <div class="snake-game-over-box">
+              <h3>Game Over</h3>
+              <p>${message}</p>
+              <button type="button">Restart</button>
+            </div>
+          `;
+
+          const restartButton = overlay.querySelector("button");
+          restartButton.addEventListener("click", () => {
+            overlay.remove();
+            startMode("snake");
+          });
+
+          document.body.appendChild(overlay);
+          return;
+        }
+
+        bubbleField.insertAdjacentHTML(
+          "beforeend",
+          `<div style="position:absolute; inset:0; display:grid; place-items:center; color:#eaf5ff; font-weight:800; letter-spacing:.12em; text-transform:uppercase; background:rgba(5,9,15,0.6);">${message}</div>`,
+        );
+      }
+
+      function startBubbleGame() {
+        clearField();
+        activeGame = true;
+        score = 0;
+        timer = 30;
+        updateScore();
+        updateTimer();
+
+        function createBubble() {
+          const bubble = document.createElement("button");
+          bubble.type = "button";
+          bubble.className = "bubble";
+
+          const size = 44 + Math.random() * 48;
+          const x = Math.random() * (bubbleField.clientWidth - size);
+          const y = Math.random() * (bubbleField.clientHeight - size);
+          const label = ["POP", "GO", "FX", "Z", "B"];
+
+          bubble.style.setProperty("--bubble-size", `${size}px`);
+          bubble.style.left = `${x}px`;
+          bubble.style.top = `${y}px`;
+          bubble.textContent = label[Math.floor(Math.random() * label.length)];
+
+          bubble.addEventListener("click", () => {
+            if (!activeGame) return;
+            bubble.remove();
+            score += 10;
+            updateScore();
+          });
+
+          bubbleField.appendChild(bubble);
+        }
+
+        for (let i = 0; i < 10; i += 1) createBubble();
+
+        spawnInterval = setInterval(() => {
+          if (activeGame) createBubble();
+        }, 550);
+
+        timerInterval = setInterval(() => {
+          if (!activeGame) return;
+          timer -= 1;
+          updateTimer();
+          if (timer <= 0) endRound("Round over");
+        }, 1000);
+      }
+
+      function startSnakeGame() {
+        clearField();
+        activeGame = true;
+        score = 0;
+        timer = 30;
+        updateScore();
+        updateTimer();
+        bubbleField.classList.add("snake-mode");
+
+        const board = document.createElement("div");
+        board.className = "snake-board";
+        bubbleField.appendChild(board);
+
+        snakePortal = document.createElement("div");
+        snakePortal.className = "snake-portal";
+        snakePortal.innerHTML = '<span class="snake-portal-label">PORTAL</span>';
+        snakePortal.style.display = "none";
+        bubbleField.appendChild(snakePortal);
+
+        const cell = 18;
+        const startX = 3;
+        const startY = 10;
+        snake = [
+          { x: startX, y: startY },
+          { x: startX - 1, y: startY },
+          { x: startX - 2, y: startY },
+        ];
+        snakeDirection = { x: 1, y: 0 };
+
+        const drawSnake = () => {
+          board.innerHTML = "";
+          snake.forEach((segment, index) => {
+            const piece = document.createElement("div");
+            piece.className = `snake-segment${index === 0 ? " head" : ""}`;
+            piece.style.left = `${segment.x * cell}px`;
+            piece.style.top = `${segment.y * cell}px`;
+            board.appendChild(piece);
+          });
+
+          if (snakeApple) {
+            const apple = document.createElement("div");
+            apple.className = "snake-apple";
+            apple.style.left = `${snakeApple.x * cell}px`;
+            apple.style.top = `${snakeApple.y * cell}px`;
+            board.appendChild(apple);
+          }
+        };
+
+        const randomApplePosition = () => {
+          let x = 0;
+          let y = 0;
+          let valid = false;
+          const width = bubbleField.classList.contains("snake-mode")
+            ? window.innerWidth
+            : bubbleField.clientWidth;
+          const height = bubbleField.classList.contains("snake-mode")
+            ? window.innerHeight
+            : bubbleField.clientHeight;
+          const cols = Math.max(1, Math.floor(width / cell));
+          const rows = Math.max(1, Math.floor(height / cell));
+
+          while (!valid) {
+            x = Math.floor(Math.random() * cols);
+            y = Math.floor(Math.random() * rows);
+            valid = !snake.some((segment) => segment.x === x && segment.y === y);
+          }
+          return { x, y };
+        };
+
+        const placeApple = () => {
+          snakeApple = randomApplePosition();
+          drawSnake();
+        };
+
+        const onKeyDown = (event) => {
+          const nextDirs = {
+            ArrowUp: { x: 0, y: -1 },
+            ArrowDown: { x: 0, y: 1 },
+            ArrowLeft: { x: -1, y: 0 },
+            ArrowRight: { x: 1, y: 0 },
+            w: { x: 0, y: -1 },
+            s: { x: 0, y: 1 },
+            a: { x: -1, y: 0 },
+            d: { x: 1, y: 0 },
+          };
+
+          const next = nextDirs[event.key] || nextDirs[event.key.toLowerCase()];
+          if (!next) return;
+
+          const willReverse = next.x === -snakeDirection.x && next.y === -snakeDirection.y;
+          if (!willReverse) {
+            snakeDirection = next;
+          }
+        };
+
+        snakeKeyHandler = onKeyDown;
+        document.addEventListener("keydown", snakeKeyHandler);
+
+        const tickSnake = () => {
+          if (!activeGame) return;
+
+          const playableWidth = bubbleField.classList.contains("snake-mode") ? window.innerWidth : bubbleField.clientWidth;
+          const playableHeight = bubbleField.classList.contains("snake-mode") ? window.innerHeight : bubbleField.clientHeight;
+          const maxX = Math.floor(playableWidth / cell) - 1;
+          const maxY = Math.floor(playableHeight / cell) - 1;
+
+          const nextHead = {
+            x: snake[0].x + snakeDirection.x,
+            y: snake[0].y + snakeDirection.y,
+          };
+
+          const wrappedHead = {
+            x: nextHead.x < 0 ? maxX : nextHead.x > maxX ? 0 : nextHead.x,
+            y: nextHead.y < 0 ? maxY : nextHead.y > maxY ? 0 : nextHead.y,
+          };
+
+          if (snake.some((segment) => segment.x === wrappedHead.x && segment.y === wrappedHead.y)) {
+            endRound("Snake bit itself");
+            return;
+          }
+
+          snake.unshift(wrappedHead);
+
+          if (snakeApple && wrappedHead.x === snakeApple.x && wrappedHead.y === snakeApple.y) {
+            score += 25;
+            updateScore();
+            placeApple();
+          } else {
+            snake.pop();
+          }
+
+          drawSnake();
+        };
+
+        drawSnake();
+        placeApple();
+        snakeInterval = setInterval(() => {
+          tickSnake();
+          timer -= 1;
+          updateTimer();
+          if (timer <= 0) {
+            endRound("Run ended");
+          }
+        }, 140);
+      }
+
+      function startMemoryGame() {
+        clearField();
+        activeGame = true;
+        score = 0;
+        timer = 18;
+        updateScore();
+        updateTimer();
+
+        const tiles = ["A", "B", "C", "D"];
+        memorySequence = Array.from(
+          { length: 4 },
+          () => tiles[Math.floor(Math.random() * tiles.length)],
+        );
+        memoryIndex = 0;
+        memoryBoard = [];
+
+        const board = document.createElement("div");
+        board.className = "memory-board";
+
+        tiles.forEach((label) => {
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = "memory-tile";
+          tile.textContent = label;
+          tile.addEventListener("click", () => {
+            if (!activeGame) return;
+            if (tile.textContent === memorySequence[memoryIndex]) {
+              memoryIndex += 1;
+              tile.classList.add("active");
+              setTimeout(() => tile.classList.remove("active"), 180);
+
+              if (memoryIndex >= memorySequence.length) {
+                score += 30;
+                updateScore();
+                memorySequence = Array.from(
+                  { length: Math.min(memorySequence.length + 1, 6) },
+                  () => tiles[Math.floor(Math.random() * tiles.length)],
+                );
+                memoryIndex = 0;
+                setTimeout(() => flashMemorySequence(), 250);
+              }
+            } else {
+              endRound("Wrong signal");
+            }
+          });
+          board.appendChild(tile);
+          memoryBoard.push(tile);
+        });
+
+        bubbleField.appendChild(board);
+        flashMemorySequence();
+
+        timerInterval = setInterval(() => {
+          if (!activeGame) return;
+          timer -= 1;
+          updateTimer();
+          if (timer <= 0) endRound("Signal lost");
+        }, 1000);
+      }
+
+      function flashMemorySequence() {
+        memoryBoard.forEach((tile) => tile.classList.remove("active"));
+        let i = 0;
+        const run = () => {
+          if (!activeGame) return;
+          const expected = memorySequence[i];
+          memoryBoard.forEach((tile) => {
+            if (tile.textContent === expected) tile.classList.add("active");
+          });
+          setTimeout(() => {
+            memoryBoard.forEach((tile) => tile.classList.remove("active"));
+            i += 1;
+            if (i < memorySequence.length) run();
+          }, 420);
+        };
+        run();
+      }
+
+      function startTapGame() {
+        clearField();
+        activeGame = true;
+        score = 0;
+        timer = 18;
+        updateScore();
+        updateTimer();
+
+        const target = document.createElement("button");
+        target.type = "button";
+        target.className = "tap-target";
+        target.textContent = "TAP";
+
+        const moveTarget = () => {
+          if (!activeGame) return;
+          const maxX = bubbleField.clientWidth - 84;
+          const maxY = bubbleField.clientHeight - 84;
+          target.style.left = `${Math.random() * maxX}px`;
+          target.style.top = `${Math.random() * maxY}px`;
+        };
+
+        target.addEventListener("click", () => {
+          if (!activeGame) return;
+          score += 15;
+          updateScore();
+          moveTarget();
+        });
+
+        bubbleField.appendChild(target);
+        moveTarget();
+
+        moveInterval = setInterval(moveTarget, 620);
+        timerInterval = setInterval(() => {
+          if (!activeGame) return;
+          timer -= 1;
+          updateTimer();
+          if (timer <= 0) endRound("Time up");
+        }, 1000);
+      }
+
+      function startColorGame() {
+        clearField();
+        activeGame = true;
+        score = 0;
+        timer = 16;
+        updateScore();
+        updateTimer();
+
+        const palette = [
+          { name: "cyan", color: "#6ea8fe" },
+          { name: "mint", color: "#80f0d2" },
+          { name: "rose", color: "#ff5d73" },
+          { name: "gold", color: "#ffcf66" },
+        ];
+
+        const grid = document.createElement("div");
+        grid.className = "color-grid";
+        const pads = [];
+
+        palette.forEach((entry) => {
+          const pad = document.createElement("button");
+          pad.type = "button";
+          pad.className = "color-pad";
+          pad.style.background = entry.color;
+          pad.style.color = entry.color;
+          pad.title = entry.name;
+          pad.addEventListener("click", () => {
+            if (!activeGame) return;
+            const correct = pad.style.background === colorTarget.color;
+            if (correct) {
+              score += 20;
+              updateScore();
+              shuffleColor();
+            } else {
+              endRound("Wrong color");
+            }
+          });
+          grid.appendChild(pad);
+          pads.push(pad);
+        });
+
+        function shuffleColor() {
+          const next = palette[Math.floor(Math.random() * palette.length)];
+          colorTarget = next;
+          pads.forEach((pad) => pad.classList.remove("target"));
+          const targetPad = pads.find(
+            (pad) => pad.style.background === next.color,
+          );
+          targetPad.classList.add("target");
+        }
+
+        shuffleColor();
+        bubbleField.appendChild(grid);
+
+        timerInterval = setInterval(() => {
+          if (!activeGame) return;
+          timer -= 1;
+          updateTimer();
+          if (timer <= 0) endRound("Color fade");
+        }, 1000);
+      }
+
+      function startRushGame() {
+        clearField();
+        activeGame = true;
+        score = 0;
+        timer = 15;
+        updateScore();
+        updateTimer();
+
+        const ring = document.createElement("button");
+        ring.type = "button";
+        ring.className = "rush-target";
+        ring.textContent = "GO";
+
+        const moveRing = () => {
+          if (!activeGame) return;
+          const maxX = bubbleField.clientWidth - 86;
+          const maxY = bubbleField.clientHeight - 86;
+          ring.style.left = `${Math.random() * maxX}px`;
+          ring.style.top = `${Math.random() * maxY}px`;
+        };
+
+        ring.addEventListener("click", () => {
+          if (!activeGame) return;
+          score += 15;
+          updateScore();
+          moveRing();
+        });
+
+        bubbleField.appendChild(ring);
+        moveRing();
+
+        moveInterval = setInterval(moveRing, 430);
+        timerInterval = setInterval(() => {
+          if (!activeGame) return;
+          timer -= 1;
+          updateTimer();
+          if (timer <= 0) endRound("Rush complete");
+        }, 1000);
+      }
+
+      function startChaseGame() {
+        clearField();
+        activeGame = true;
+        score = 0;
+        timer = 20;
+        updateScore();
+        updateTimer();
+
+        const target = document.createElement("button");
+        target.type = "button";
+        target.className = "dodge-target";
+        target.textContent = "CATCH";
+
+        const moveTarget = () => {
+          if (!activeGame) return;
+          const maxX = bubbleField.clientWidth - 86;
+          const maxY = bubbleField.clientHeight - 86;
+          target.style.left = `${Math.random() * maxX}px`;
+          target.style.top = `${Math.random() * maxY}px`;
+        };
+
+        target.addEventListener("click", () => {
+          if (!activeGame) return;
+          score += 20;
+          updateScore();
+          moveTarget();
+        });
+
+        bubbleField.appendChild(target);
+        moveTarget();
+
+        moveInterval = setInterval(moveTarget, 540);
+        timerInterval = setInterval(() => {
+          if (!activeGame) return;
+          timer -= 1;
+          updateTimer();
+          if (timer <= 0) endRound("Target escaped");
+        }, 1000);
+      }
+
+      function startMode(mode) {
+        currentMode = mode;
+        switch (mode) {
+          case "bubble":
+            startBubbleGame();
+            break;
+          case "snake":
+            startSnakeGame();
+            break;
+          case "memory":
+            startMemoryGame();
+            break;
+          case "rush":
+            startRushGame();
+            break;
+          case "tap":
+            startTapGame();
+            break;
+          case "color":
+            startColorGame();
+            break;
+          case "chase":
+            startChaseGame();
+            break;
+          default:
+            startBubbleGame();
+        }
+      }
+
+      gameCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const mode = card.dataset.mode;
+          const name = card.dataset.gameName;
+          const text = card.dataset.gameCopy;
+          setActiveGame(name, text);
+          startMode(mode);
+        });
+      });
+
+      startGameBtn.addEventListener("click", () => {
+        const selected =
+          document.querySelector(".mini-game-card.is-active") || gameCards[0];
+        startMode(selected.dataset.mode || "bubble");
+      });
+    </script>
+  </body>
+</html>
