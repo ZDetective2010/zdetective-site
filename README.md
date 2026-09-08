@@ -1,56 +1,102 @@
 # ZDetective Portfolio Site
 
-A modern, dark-themed personal portfolio and branding platform for Kazi Zunaed — a creative developer, designer, and digital activist.
+A dark, immersive personal portfolio and creative brand experience for Kazi Zunaed, built around a game-inspired identity, expressive visuals, and interactive storytelling.
+
+This latest version is a front-end-only portfolio experience with a cyberpunk, glassmorphism-heavy aesthetic and motion-driven sections. It presents the creator as a bold digital personality with strong visual energy, social presence, and experimental web design direction.
+
+## Project Overview
+
+The project is a single-page portfolio site designed to feel more like a digital game interface than a traditional resume. It combines:
+
+- a cinematic hero section
+- a profile spotlight inspired by Instagram
+- a playable snake mini-game
+- storytelling-based skill and mission sections
+- a contact/social CTA area
+- rich hover and pointer-driven motion effects
+
+It is designed for personal branding, creative identity expression, and portfolio presentation in a highly stylized format.
+
+## Latest Update Summary
+
+This version reflects the newest build of the project, which focuses on:
+
+- a more game-like visual language
+- magnetic hover interactions across cards and buttons
+- animated cursor particles and glass-card effects
+- a strong dark theme with blue/teal highlights
+- a custom profile section with real social links
+- a playable arcade section for engagement and personality
+- simplified static architecture without a backend service layer
 
 ## Features
 
-- **Responsive Web Design**: Modern, mobile-first portfolio built with HTML, CSS, and vanilla JavaScript
-- **Magnetic Interactive Effects**: Custom data-magnetic attributes for smooth, engaging hover animations
-- **Instagram Integration**: Live profile showcase with follower stats and messaging capabilities
-- **Project Showcase**: Portfolio section highlighting creative direction, activism work, and web presence
-- **Python Backend API**: Lightweight SQLite-backed server for handling profile data, project listings, and contact form submissions
-- **Smooth Navigation**: Internal link routing with smooth scrolling behavior
-- **Dark Aesthetic**: Custom CSS variables and glassmorphism design patterns with gradient backgrounds
+- Responsive single-page portfolio layout
+- Dark cyber aesthetic with layered gradients and glass panels
+- Magnetic motion effects via `data-magnetic` interactions
+- Cursor-particle ambient animations
+- Instagram-style profile showcase with follower count and bio styling
+- Snake game section as an interactive “playground” feature
+- Mission board and skill tree sections for portfolio storytelling
+- Social/contact links for Instagram, direct message, and personal site links
+- Smooth internal navigation and section scrolling
 
 ## File Structure
 
-- `index.html` - Main portfolio page (entry point)
-- `zdetective.html` - Alternative portfolio template with inline styles
-- `zdetective.css` - Complete styling with dark theme and animations
-- `zdetective.py` - Python HTTP server with API endpoints for profiles, projects, and contacts
-- `zdetective.sql` - Database schema for profile and project data
-- `Script.JS` - Client-side interactivity (smooth scrolling, navigation toggling)
+- `index.html` - Main portfolio entry page
+- `zdetective.html` - Alternative version of the same concept with matching styling structure
+- `zdetective.css` - Main design system, layout styling, animations, and responsive behavior
+- `zdetective.js` - Site interactivity including magnetic motion, particles, and snake game logic
+- `assets/profile.png` - Profile image used in hero and Instagram panels
+- `favicon.png` - Site favicon
+
+## Sources
+
+- Web: [zdetective.vercel.app](https://zdetective.vercel.app)
+- Instagram: [instagram.com/zu_na_ed_26](https://instagram.com/zu_na_ed_26)
+- Facebook: [facebook.com/ZuNaEd26](https://facebook.com/ZuNaEd26)
 
 ## Key Sections
 
-1. **Hero** - Bold intro with CTA buttons and stats
-2. **Instagram Spotlight** - Live profile card with follower counts
-3. **About** - Personal mission and skill highlights
-4. **Skills** - Design, development, creative, and strategy capabilities
-5. **Projects** - Portfolio pieces with links and descriptions
-6. **Experience/Focus** - Timeline of core competencies
-7. **Contact** - Call-to-action with social links
+1. Hero / intro panel with mission briefing and CTA buttons
+2. Spotlight/profile section styled like an Instagram card
+3. Playground section with an arcade snake game
+4. About section with “Story Mode” and player loadout
+5. Skills section with themed power blocks
+6. Projects section with mission/quest cards
+7. Focus/experience timeline
+8. Contact section with social links
 
 ## Technology Stack
 
-- **Frontend**: HTML5, CSS3 (glassmorphism + animations), Vanilla JavaScript
-- **Backend**: Python 3 with SQLite
-- **Hosting**: Vercel (frontend), local Python server option
-- **Icons**: Font Awesome 6.7.2
-- **Fonts**: Google Fonts (Inter)
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Google Fonts
+- Font Awesome 6.7.2
+- Modern dark theme design with custom CSS variables and layered gradients
 
-## API Endpoints
+## Design Language
 
-- `GET /api/profile` - Fetch profile data
-- `GET /api/projects` - Fetch project listings
-- `POST /api/contact` - Submit contact form
-- `POST /api/profile-stats` - Update follower/following counts
+The design follows a personal brand + game interface concept:
 
-## Design Highlights
+- deep dark backgrounds with cyan, blue, and teal accent glows
+- glassmorphism panels with subtle blur and transparency
+- floating cards with layered shadows and soft motion
+- strong typography and exaggerated headings
+- futuristic but expressive visual cues inspired by game UI and creative portfolios
 
-- Frosted glass effect with backdrop blur
-- Animated floating cards on scroll
-- Pulsing profile avatar rings
-- Radial gradient overlays for depth
-- Smooth transitions and cubic-bezier easing
-- Dark mode with accent colors (cyan, blue, teal)
+## Interaction Notes
+
+- Buttons and cards react to pointer movement using magnetic transforms
+- The site includes animated floating motion for a polished, alive feel
+- The snake game adds personality and keeps the page engaging beyond static content
+- Social links are integrated directly into the layout for quick outreach
+
+## Current Purpose
+
+This project acts as a personal brand landing experience for ZDetective: a creative developer/designer identity that blends art, online presence, digital experimentation, and personal expression into one polished front-end showcase.
+
+## Overall Impression
+
+The latest update turns the project into a more distinctive, immersive personal portfolio than a standard website. It feels intentionally unconventional, with a strong identity, motion-heavy UI, and experimental design decisions that match the creator’s artistic and digital persona.

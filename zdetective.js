@@ -114,20 +114,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const secretTrigger = document.querySelector(".logo");
   if (secretTrigger) {
     let clickCount = 0;
+    let clickResetTimer = null;
+    let normalClickTimer = null;
+
     secretTrigger.addEventListener("click", (event) => {
       event.preventDefault();
       clickCount += 1;
 
-      if (clickCount >= 5) {
-        secretTrigger.textContent = "ZBUBBLE";
-        secretTrigger.style.color = "#80f0d2";
-        secretTrigger.style.transform = "scale(1.12)";
-        setTimeout(() => {
-          secretTrigger.textContent = "ZDetective";
-          secretTrigger.style.color = "#fff";
-          secretTrigger.style.transform = "";
-        }, 1500);
+      clearTimeout(clickResetTimer);
+      clickResetTimer = setTimeout(() => {
         clickCount = 0;
+      }, 900);
+
+      if (clickCount === 1) {
+        normalClickTimer = setTimeout(() => {
+          if (clickCount === 1) {
+            window.location.href = secretTrigger.href;
+            clickCount = 0;
+          }
+        }, 900);
+      }
+
+      if (clickCount >= 5) {
+        clearTimeout(normalClickTimer);
+        clickCount = 0;
+        window.location.href = "vault.html";
       }
     });
   }
@@ -139,7 +150,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const snakeReset = document.getElementById("snake-reset");
 
   if (snakeArena && snakeBoard && snakeApple && snakeScore && snakeReset) {
-    const grid = { cols: 22, rows: 18 };
+    const getGrid = () => {
+      const isFullscreen = snakeArena.classList.contains("is-fullscreen");
+      const cols = isFullscreen
+        ? Math.max(24, Math.floor(window.innerWidth / 22))
+        : 22;
+      const rows = isFullscreen
+        ? Math.max(18, Math.floor(window.innerHeight / 22))
+        : 18;
+      return { cols, rows };
+    };
+
     let score = 0;
     let snake = [];
     let direction = { x: 1, y: 0 };
@@ -148,6 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let tickTimer = null;
 
     const renderSnake = () => {
+      const grid = getGrid();
       const cellWidth = snakeArena.clientWidth / grid.cols;
       const cellHeight = snakeArena.clientHeight / grid.rows;
 
@@ -167,6 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const placeApple = () => {
+      const grid = getGrid();
       const available = [];
 
       for (let y = 0; y < grid.rows; y += 1) {
@@ -199,12 +222,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const startGame = () => {
       stopGame();
+      const grid = getGrid();
+      snakeArena.classList.add("is-fullscreen");
       score = 0;
       snakeScore.textContent = "0";
       snake = [
-        { x: 3, y: 9 },
-        { x: 2, y: 9 },
-        { x: 1, y: 9 },
+        { x: 3, y: Math.floor(grid.rows / 2) },
+        { x: 2, y: Math.floor(grid.rows / 2) },
+        { x: 1, y: Math.floor(grid.rows / 2) },
       ];
       direction = { x: 1, y: 0 };
       queuedDirection = { x: 1, y: 0 };
@@ -213,16 +238,17 @@ document.addEventListener("DOMContentLoaded", () => {
       snakeReset.textContent = "Restart run";
 
       tickTimer = setInterval(() => {
+        const gridNow = getGrid();
         direction = queuedDirection;
         const head = {
           x: snake[0].x + direction.x,
           y: snake[0].y + direction.y,
         };
 
-        if (head.x < 0) head.x = grid.cols - 1;
-        if (head.x >= grid.cols) head.x = 0;
-        if (head.y < 0) head.y = grid.rows - 1;
-        if (head.y >= grid.rows) head.y = 0;
+        if (head.x < 0) head.x = gridNow.cols - 1;
+        if (head.x >= gridNow.cols) head.x = 0;
+        if (head.y < 0) head.y = gridNow.rows - 1;
+        if (head.y >= gridNow.rows) head.y = 0;
 
         const collided = snake.some(
           (segment, index) =>
@@ -248,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         renderSnake();
-      }, 140);
+      }, 120);
     };
 
     const handleKeyInput = (event) => {

@@ -286,15 +286,30 @@
       }
 
       .bubble-field.snake-mode {
-        position: fixed !important;
-        inset: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        border-radius: 0 !important;
-        border: none !important;
-        z-index: 25;
-        background: transparent;
+        position: relative !important;
+        width: 100% !important;
+        height: clamp(420px, 64vh, 720px) !important;
+        border-radius: 22px !important;
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        z-index: 1;
+        background:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(110, 168, 254, 0.12),
+            transparent 22%
+          ),
+          radial-gradient(
+            circle at 80% 0%,
+            rgba(128, 240, 210, 0.12),
+            transparent 28%
+          ),
+          rgba(5, 9, 15, 0.9);
         pointer-events: none;
+      }
+
+      .bubble-field.snake-mode .snake-board {
+        position: absolute !important;
+        inset: 0 !important;
       }
 
       .bubble {
@@ -397,6 +412,9 @@
         color: var(--primary-2);
         font-weight: 700;
       }
+
+      /* TODO: Mini-game controls and boards | SECTION: Mini-game controls and boards */
+      /* TODO: Memory game styles | TOPIC: Memory game */
 
       .memory-board {
         display: grid;
@@ -505,45 +523,7 @@
         font-size: 0.7rem;
       }
 
-      .snake-portal {
-        position: absolute;
-        left: 18px;
-        bottom: 18px;
-        width: 96px;
-        height: 96px;
-        border-radius: 22px 22px 26px 26px;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        background: linear-gradient(180deg, rgba(16, 24, 33, 0.42), rgba(7, 11, 16, 0.26));
-        box-shadow: inset 0 0 0 1px rgba(110, 168, 254, 0.08), 0 0 24px rgba(110, 168, 254, 0.06);
-        z-index: 4;
-        display: grid;
-        place-items: center;
-        opacity: 0.18;
-      }
-
-      .bubble-field.snake-mode .snake-portal {
-        display: none;
-      }
-
-      .snake-portal::before {
-        content: "";
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: radial-gradient(circle, #9ff7d6 0%, #74d9fa 40%, #7cb5ff 100%);
-        box-shadow: 0 0 20px rgba(128, 240, 210, 0.8);
-      }
-
-      .snake-portal-label {
-        position: absolute;
-        bottom: 8px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 0.52rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.8);
-      }
+      /* TODO: Snake game styles | TOPIC: Snake game */
 
       .snake-board {
         position: absolute;
@@ -558,12 +538,16 @@
         border-radius: 7px;
         background: linear-gradient(135deg, #9ef6da, #72aefe);
         border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.18), 0 0 14px rgba(110, 168, 254, 0.15);
+        box-shadow:
+          inset 0 0 10px rgba(255, 255, 255, 0.18),
+          0 0 14px rgba(110, 168, 254, 0.15);
       }
 
       .snake-segment.head {
         background: linear-gradient(135deg, #e8fff9, #c3ebff);
-        box-shadow: 0 0 20px rgba(128, 240, 210, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.25);
+        box-shadow:
+          0 0 20px rgba(128, 240, 210, 0.55),
+          inset 0 0 10px rgba(255, 255, 255, 0.25);
       }
 
       .snake-apple {
@@ -571,7 +555,12 @@
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background: radial-gradient(circle at 30% 30%, #fff7f5 0%, #ff8a8a 36%, #d51e46 100%);
+        background: radial-gradient(
+          circle at 30% 30%,
+          #fff7f5 0%,
+          #ff8a8a 36%,
+          #d51e46 100%
+        );
         box-shadow: 0 0 18px rgba(255, 120, 128, 0.45);
       }
 
@@ -602,8 +591,14 @@
         padding: 2rem 2.5rem;
         border-radius: 26px;
         border: 1px solid rgba(255, 255, 255, 0.14);
-        background: linear-gradient(180deg, rgba(15, 20, 28, 0.96), rgba(8, 12, 18, 0.96));
-        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45), 0 0 32px rgba(110, 168, 254, 0.2);
+        background: linear-gradient(
+          180deg,
+          rgba(15, 20, 28, 0.96),
+          rgba(8, 12, 18, 0.96)
+        );
+        box-shadow:
+          0 30px 90px rgba(0, 0, 0, 0.45),
+          0 0 32px rgba(110, 168, 254, 0.2);
         text-align: center;
       }
 
@@ -673,7 +668,9 @@
       }
     </style>
   </head>
+
   <body>
+    <!-- TODO: Site navigation | SECTION: Site navigation -->
     <header class="site-header">
       <nav
         class="nav container float-card game-nav"
@@ -690,6 +687,7 @@
     </header>
 
     <main class="game-page">
+      <!-- TODO: Arcade introduction | SECTION: Arcade introduction -->
       <section class="game-hero section">
         <div class="container game-hero-inner">
           <div class="game-hero-copy">
@@ -758,6 +756,7 @@
         </div>
       </section>
 
+      <!-- TODO: Live game challenge | SECTION: Live game challenge -->
       <section id="game-lounge" class="section muted-section">
         <div class="container">
           <div class="arcade-shell">
@@ -795,6 +794,7 @@
         </div>
       </section>
 
+      <!-- TODO: Game selection deck | SECTION: Game selection deck -->
       <section class="section">
         <div class="container">
           <div class="section-heading">
@@ -926,6 +926,7 @@
       </section>
     </main>
 
+    <!-- TODO: Site footer | SECTION: Site footer -->
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>© 2026 ZDetective</span>
@@ -938,9 +939,11 @@
     </footer>
 
     <script>
+      // TODO: DOM references and shared game state | SECTION: Shared state
       const bubbleField = document.getElementById("bubbleField");
       const bubbleScore = document.getElementById("bubbleScore");
       const bubbleTimer = document.getElementById("bubbleTimer");
+      const timerBox = bubbleTimer.closest(".score-box");
       const startGameBtn = document.getElementById("startGame");
       const liveGameTitle = document.getElementById("liveGameTitle");
       const liveGameCopy = document.getElementById("liveGameCopy");
@@ -957,24 +960,42 @@
       let memoryIndex = 0;
       let memoryBoard = [];
       let colorTarget = null;
-      let colorPads = [];
       let rushTimer = null;
       let snakeInterval = null;
       let snakeDirection = { x: 1, y: 0 };
       let snake = [];
       let snakeApple = null;
-      let snakePortal = null;
+      let snakeObstacles = [];
       let snakeKeyHandler = null;
 
-      setActiveGame("Snake Portal", "Guide the neon snake out of the arcade box, then chase apples across the whole game page.");
+      setActiveGame(
+        "Snake Portal",
+        "Guide the neon snake out of the arcade box, then chase apples across the whole game page.",
+      );
       startMode("snake");
 
+      // TODO: HUD, mode selection, and game lifecycle | SECTION: Game lifecycle
       function updateScore() {
         bubbleScore.textContent = String(score);
       }
 
       function updateTimer() {
+        if (currentMode === "snake") {
+          bubbleTimer.textContent = "";
+          return;
+        }
         bubbleTimer.textContent = String(timer);
+      }
+
+      function syncHudState() {
+        if (!timerBox) return;
+        const hideTimer = currentMode === "snake";
+        timerBox.style.display = hideTimer ? "none" : "flex";
+        if (hideTimer) {
+          bubbleTimer.textContent = "";
+        } else {
+          updateTimer();
+        }
       }
 
       function setActiveGame(name, text) {
@@ -985,6 +1006,8 @@
           const active = card.dataset.gameName === name;
           card.classList.toggle("is-active", active);
         });
+
+        syncHudState();
       }
 
       function clearGameTimers() {
@@ -1047,6 +1070,7 @@
         );
       }
 
+      // TODO: Bubble Drift logic | SECTION: Bubble Drift
       function startBubbleGame() {
         clearField();
         activeGame = true;
@@ -1094,24 +1118,19 @@
         }, 1000);
       }
 
+      // TODO: Snake Portal logic | SECTION: Snake Portal
       function startSnakeGame() {
         clearField();
         activeGame = true;
         score = 0;
-        timer = 30;
         updateScore();
-        updateTimer();
+        currentMode = "snake";
+        syncHudState();
         bubbleField.classList.add("snake-mode");
 
         const board = document.createElement("div");
         board.className = "snake-board";
         bubbleField.appendChild(board);
-
-        snakePortal = document.createElement("div");
-        snakePortal.className = "snake-portal";
-        snakePortal.innerHTML = '<span class="snake-portal-label">PORTAL</span>';
-        snakePortal.style.display = "none";
-        bubbleField.appendChild(snakePortal);
 
         const cell = 18;
         const startX = 3;
@@ -1123,8 +1142,21 @@
         ];
         snakeDirection = { x: 1, y: 0 };
 
+        const getBoardBounds = () => {
+          const rect = bubbleField.getBoundingClientRect();
+          return {
+            left: rect.left,
+            top: rect.top,
+            right: rect.right,
+            bottom: rect.bottom,
+            width: rect.width,
+            height: rect.height,
+          };
+        };
+
         const drawSnake = () => {
           board.innerHTML = "";
+
           snake.forEach((segment, index) => {
             const piece = document.createElement("div");
             piece.className = `snake-segment${index === 0 ? " head" : ""}`;
@@ -1142,25 +1174,86 @@
           }
         };
 
-        const randomApplePosition = () => {
-          let x = 0;
-          let y = 0;
-          let valid = false;
-          const width = bubbleField.classList.contains("snake-mode")
-            ? window.innerWidth
-            : bubbleField.clientWidth;
-          const height = bubbleField.classList.contains("snake-mode")
-            ? window.innerHeight
-            : bubbleField.clientHeight;
-          const cols = Math.max(1, Math.floor(width / cell));
-          const rows = Math.max(1, Math.floor(height / cell));
+        const randomBoardPosition = () => {
+          const bounds = getBoardBounds();
+          const cols = Math.max(1, Math.floor(bounds.width / cell));
+          const rows = Math.max(1, Math.floor(bounds.height / cell));
 
-          while (!valid) {
-            x = Math.floor(Math.random() * cols);
-            y = Math.floor(Math.random() * rows);
-            valid = !snake.some((segment) => segment.x === x && segment.y === y);
+          return {
+            x: Math.floor(Math.random() * cols),
+            y: Math.floor(Math.random() * rows),
+          };
+        };
+
+        const randomApplePosition = () => {
+          const bounds = getBoardBounds();
+          const cols = Math.max(1, Math.floor(bounds.width / cell));
+          const rows = Math.max(1, Math.floor(bounds.height / cell));
+          const openCells = [];
+
+          for (let y = 0; y < rows; y += 1) {
+            for (let x = 0; x < cols; x += 1) {
+              const occupied =
+                snake.some((segment) => segment.x === x && segment.y === y) ||
+                snakeObstacles.some(
+                  (obstacle) => obstacle.x === x && obstacle.y === y,
+                );
+
+              if (!occupied) openCells.push({ x, y });
+            }
           }
-          return { x, y };
+
+          return openCells.length
+            ? openCells[Math.floor(Math.random() * openCells.length)]
+            : { x: 0, y: 0 };
+        };
+
+        const createObstacles = () => {
+          const blockers = document.querySelectorAll(
+            ".game-panel, .score-box, .start-game-btn, .mini-game-card",
+          );
+          const wallMap = new Map();
+          const bounds = getBoardBounds();
+
+          blockers.forEach((blocker) => {
+            const rect = blocker.getBoundingClientRect();
+            const overlapLeft = Math.max(bounds.left, rect.left);
+            const overlapTop = Math.max(bounds.top, rect.top);
+            const overlapRight = Math.min(bounds.right, rect.right);
+            const overlapBottom = Math.min(bounds.bottom, rect.bottom);
+
+            if (overlapRight <= overlapLeft || overlapBottom <= overlapTop) {
+              return;
+            }
+
+            const startX = Math.max(
+              0,
+              Math.floor((overlapLeft - bounds.left) / cell),
+            );
+            const startY = Math.max(
+              0,
+              Math.floor((overlapTop - bounds.top) / cell),
+            );
+            const endX = Math.max(
+              startX,
+              Math.floor((overlapRight - bounds.left) / cell),
+            );
+            const endY = Math.max(
+              startY,
+              Math.floor((overlapBottom - bounds.top) / cell),
+            );
+
+            for (let y = startY; y <= endY; y += 1) {
+              for (let x = startX; x <= endX; x += 1) {
+                const key = `${x},${y}`;
+                if (!wallMap.has(key)) {
+                  wallMap.set(key, { x, y });
+                }
+              }
+            }
+          });
+
+          snakeObstacles = Array.from(wallMap.values());
         };
 
         const placeApple = () => {
@@ -1183,7 +1276,8 @@
           const next = nextDirs[event.key] || nextDirs[event.key.toLowerCase()];
           if (!next) return;
 
-          const willReverse = next.x === -snakeDirection.x && next.y === -snakeDirection.y;
+          const willReverse =
+            next.x === -snakeDirection.x && next.y === -snakeDirection.y;
           if (!willReverse) {
             snakeDirection = next;
           }
@@ -1195,8 +1289,9 @@
         const tickSnake = () => {
           if (!activeGame) return;
 
-          const playableWidth = bubbleField.classList.contains("snake-mode") ? window.innerWidth : bubbleField.clientWidth;
-          const playableHeight = bubbleField.classList.contains("snake-mode") ? window.innerHeight : bubbleField.clientHeight;
+          const bounds = getBoardBounds();
+          const playableWidth = bounds.width;
+          const playableHeight = bounds.height;
           const maxX = Math.floor(playableWidth / cell) - 1;
           const maxY = Math.floor(playableHeight / cell) - 1;
 
@@ -1210,14 +1305,27 @@
             y: nextHead.y < 0 ? maxY : nextHead.y > maxY ? 0 : nextHead.y,
           };
 
-          if (snake.some((segment) => segment.x === wrappedHead.x && segment.y === wrappedHead.y)) {
-            endRound("Snake bit itself");
+          if (
+            snake.some(
+              (segment) =>
+                segment.x === wrappedHead.x && segment.y === wrappedHead.y,
+            ) ||
+            snakeObstacles.some(
+              (obstacle) =>
+                obstacle.x === wrappedHead.x && obstacle.y === wrappedHead.y,
+            )
+          ) {
+            endRound("Obstacle hit");
             return;
           }
 
           snake.unshift(wrappedHead);
 
-          if (snakeApple && wrappedHead.x === snakeApple.x && wrappedHead.y === snakeApple.y) {
+          if (
+            snakeApple &&
+            wrappedHead.x === snakeApple.x &&
+            wrappedHead.y === snakeApple.y
+          ) {
             score += 25;
             updateScore();
             placeApple();
@@ -1228,18 +1336,15 @@
           drawSnake();
         };
 
+        createObstacles();
         drawSnake();
         placeApple();
         snakeInterval = setInterval(() => {
           tickSnake();
-          timer -= 1;
-          updateTimer();
-          if (timer <= 0) {
-            endRound("Run ended");
-          }
-        }, 140);
+        }, 95);
       }
 
+      // TODO: Signal Memory logic | SECTION: Signal Memory
       function startMemoryGame() {
         clearField();
         activeGame = true;
@@ -1318,6 +1423,7 @@
         run();
       }
 
+      // TODO: Flux Tap logic | SECTION: Flux Tap
       function startTapGame() {
         clearField();
         activeGame = true;
@@ -1358,6 +1464,7 @@
         }, 1000);
       }
 
+      // TODO: Color Match logic | SECTION: Color Match
       function startColorGame() {
         clearField();
         activeGame = true;
@@ -1381,12 +1488,13 @@
           const pad = document.createElement("button");
           pad.type = "button";
           pad.className = "color-pad";
+          pad.dataset.color = entry.name;
           pad.style.background = entry.color;
           pad.style.color = entry.color;
           pad.title = entry.name;
           pad.addEventListener("click", () => {
             if (!activeGame) return;
-            const correct = pad.style.background === colorTarget.color;
+            const correct = pad.dataset.color === colorTarget.name;
             if (correct) {
               score += 20;
               updateScore();
@@ -1403,10 +1511,8 @@
           const next = palette[Math.floor(Math.random() * palette.length)];
           colorTarget = next;
           pads.forEach((pad) => pad.classList.remove("target"));
-          const targetPad = pads.find(
-            (pad) => pad.style.background === next.color,
-          );
-          targetPad.classList.add("target");
+          const targetPad = pads.find((pad) => pad.dataset.color === next.name);
+          if (targetPad) targetPad.classList.add("target");
         }
 
         shuffleColor();
@@ -1420,6 +1526,7 @@
         }, 1000);
       }
 
+      // TODO: Neon Rush logic | SECTION: Neon Rush
       function startRushGame() {
         clearField();
         activeGame = true;
@@ -1460,6 +1567,7 @@
         }, 1000);
       }
 
+      // TODO: Pixel Chase logic | SECTION: Pixel Chase
       function startChaseGame() {
         clearField();
         activeGame = true;
@@ -1500,8 +1608,10 @@
         }, 1000);
       }
 
+      // TODO: Mode routing and event wiring | SECTION: Event wiring
       function startMode(mode) {
         currentMode = mode;
+        syncHudState();
         switch (mode) {
           case "bubble":
             startBubbleGame();

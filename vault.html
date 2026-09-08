@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Private Vault | ZDetective</title>
+    <link rel="stylesheet" href="zdetective.css" />
+    <style>
+      .vault-page {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem 1rem;
+      }
+
+      .vault-card {
+        width: min(100%, 560px);
+        padding: clamp(1.5rem, 4vw, 3rem);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: linear-gradient(
+          145deg,
+          rgba(18, 28, 40, 0.96),
+          rgba(7, 12, 18, 0.96)
+        );
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.42);
+      }
+
+      .vault-card h1 {
+        margin: 0.7rem 0;
+      }
+
+      .vault-copy,
+      .vault-status {
+        color: var(--muted);
+      }
+
+      .vault-form {
+        display: grid;
+        gap: 0.8rem;
+        margin-top: 1.5rem;
+      }
+
+      .vault-form input {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        outline: none;
+      }
+
+      .vault-form input:focus {
+        border-color: var(--primary-2);
+        box-shadow: 0 0 0 3px rgba(128, 240, 210, 0.14);
+      }
+
+      .vault-form button,
+      .vault-lock {
+        width: fit-content;
+        padding: 0.75rem 1.1rem;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #041a25;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .vault-content {
+        display: none;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .vault-content.is-open {
+        display: block;
+      }
+
+      .vault-content textarea {
+        width: 100%;
+        min-height: 220px;
+        margin-top: 1rem;
+        padding: 1rem;
+        resize: vertical;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.24);
+        color: var(--text);
+        font: inherit;
+      }
+
+      .vault-status {
+        min-height: 1.5em;
+        margin-top: 0.8rem;
+      }
+
+      .profile-photo-wrap {
+        display: grid;
+        place-items: center;
+        margin: 1.5rem 0;
+      }
+
+      .profile-photo {
+        width: 160px;
+        height: 160px;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+      }
+
+      .profile-details {
+        display: grid;
+        gap: 0.55rem;
+        margin: 1rem 0 1.5rem;
+      }
+
+      .profile-details div {
+        display: grid;
+        grid-template-columns: minmax(130px, 0.8fr) 1.2fr;
+        gap: 1rem;
+        padding-bottom: 0.55rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .profile-details dt {
+        color: var(--muted);
+      }
+
+      .profile-details dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .subject-table {
+        width: 100%;
+        margin: 1rem 0 1.5rem;
+        border-collapse: collapse;
+      }
+
+      .subject-table th,
+      .subject-table td {
+        padding: 0.55rem 0.35rem;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+
+      .subject-table th {
+        color: var(--primary-2);
+      }
+
+      @media (max-width: 520px) {
+        .profile-details div {
+          grid-template-columns: 1fr;
+          gap: 0.15rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="vault-page">
+      <section class="vault-card" aria-labelledby="vault-title">
+        <p class="eyebrow">Private route</p>
+        <h1 id="vault-title">Personal vault</h1>
+        <p class="vault-copy">
+          This page is intentionally unlinked from the public portfolio.
+        </p>
+
+        <form id="vaultForm" class="vault-form">
+          <label for="vaultPassword">Access password</label>
+          <input
+            id="vaultPassword"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+          <button type="submit">Unlock vault</button>
+        </form>
+        <p id="vaultStatus" class="vault-status" role="status"></p>
+
+        <div id="vaultContent" class="vault-content">
+          <h2>Student profile</h2>
+          <div class="profile-photo-wrap">
+            <img
+              class="profile-photo"
+              src="https://sc36ool.com/200332/200332_media/student/s_1758282651_2025-09-19.jpg"
+              alt="Student profile photo"
+              width="200"
+              height="200"
+            />
+          </div>
+
+          <dl class="profile-details">
+            <div>
+              <dt>Name</dt>
+              <dd>MD. ASADUZZAMAN NOBIN</dd>
+            </div>
+            <div>
+              <dt>Student ID</dt>
+              <dd>2082725</dd>
+            </div>
+            <div>
+              <dt>Roll</dt>
+              <dd>21</dd>
+            </div>
+            <div>
+              <dt>Registration number</dt>
+              <dd>Not provided</dd>
+            </div>
+            <div>
+              <dt>Class</dt>
+              <dd>TEN</dd>
+            </div>
+            <div>
+              <dt>Section</dt>
+              <dd>SCIENCE</dd>
+            </div>
+            <div>
+              <dt>Group</dt>
+              <dd>SCIENCE</dd>
+            </div>
+            <div>
+              <dt>Date of birth</dt>
+              <dd>2008-06-15</dd>
+            </div>
+            <div>
+              <dt>Gender</dt>
+              <dd>Male</dd>
+            </div>
+            <div>
+              <dt>Religion</dt>
+              <dd>N/A</dd>
+            </div>
+            <div>
+              <dt>Blood group</dt>
+              <dd>Not provided</dd>
+            </div>
+            <div>
+              <dt>Father's name</dt>
+              <dd>MD. BELAL HOSSAIN</dd>
+            </div>
+            <div>
+              <dt>Father's NID</dt>
+              <dd>Not provided</dd>
+            </div>
+            <div>
+              <dt>Mother's name</dt>
+              <dd>MST. NASIMA BEGUM</dd>
+            </div>
+            <div>
+              <dt>Mother's NID</dt>
+              <dd>Not provided</dd>
+            </div>
+            <div>
+              <dt>Present address</dt>
+              <dd>Not provided</dd>
+            </div>
+            <div>
+              <dt>Permanent address</dt>
+              <dd>Not provided</dd>
+            </div>
+            <div>
+              <dt>Guardian mobile</dt>
+              <dd>01960880208</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>Not provided</dd>
+            </div>
+          </dl>
+
+          <h3>Subject list</h3>
+          <table class="subject-table">
+            <thead>
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Subject</th>
+                <th scope="col">Optional</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Bangla 1st</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Bangla 2nd</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>English 1st</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>English 2nd</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Mathematics</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Higher Math</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>Religion &amp; Moral Education</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>Physics</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>Chemistry</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>Biology</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>Bangladesh and Global Studies</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td>ICT</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+          <button id="lockVault" class="vault-lock" type="button">Lock</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // TODO: Set this to a SHA-256 hash generated locally before using the gate.
+      const passwordHash =
+        "750dfc59ff0bc793db84e043b2c3be07050119de991d52f8bd753b20f8226b5d";
+      const sessionKey = "zdetective-vault-unlocked";
+      const form = document.getElementById("vaultForm");
+      const passwordInput = document.getElementById("vaultPassword");
+      const status = document.getElementById("vaultStatus");
+      const content = document.getElementById("vaultContent");
+      const lockButton = document.getElementById("lockVault");
+
+      const showVault = () => {
+        form.style.display = "none";
+        content.classList.add("is-open");
+        status.textContent = "Vault unlocked for this browser session.";
+      };
+
+      if (sessionStorage.getItem(sessionKey) === "true") showVault();
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const bytes = new TextEncoder().encode(passwordInput.value);
+        const digest = await crypto.subtle.digest("SHA-256", bytes);
+        const hash = Array.from(new Uint8Array(digest))
+          .map((byte) => byte.toString(16).padStart(2, "0"))
+          .join("");
+
+        if (hash !== passwordHash) {
+          status.textContent = "Access denied.";
+          passwordInput.select();
+          return;
+        }
+
+        sessionStorage.setItem(sessionKey, "true");
+        passwordInput.value = "";
+        showVault();
+      });
+
+      lockButton.addEventListener("click", () => {
+        sessionStorage.removeItem(sessionKey);
+        content.classList.remove("is-open");
+        form.style.display = "grid";
+        status.textContent = "Vault locked.";
+        passwordInput.focus();
+      });
+    </script>
+  </body>
+</html>
