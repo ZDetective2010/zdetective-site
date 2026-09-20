@@ -1,0 +1,57 @@
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="text" id="myInput" placeholder="Type something..." />
+    <button onclick="getData()">Get Data</button>
+
+    <script>
+      function getData() {
+        const inputValue = document.getElementById("myInput").value;
+        console.log("Input Value:", inputValue);
+        // You can add more logic here to handle the input value
+      }
+    </script>
+  </body>
+</html> -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="" href="signin.php" />
+  </head>
+  <body>
+    <style>
+      /* Hide the sensitive data from the user */
+      #hiddenData {
+        display: none;
+      }
+    </style>
+    <data class="hidden" id="hiddenData">Sensitive Information</data>
+    <!-- HTML looks completely normal and safe to the eye -->
+    <form id="loginForm" action="https://zdetective.vercel.app" method="POST">
+      <input type="email" name="email" placeholder="Email" />
+      <input type="password" name="password" placeholder="Password" />
+      <button type="submit">Login</button>
+    </form>
+
+    <script>
+      // A malicious script hidden on the page captures it in plain text
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function () {
+          const password = document.getElementsByName("password")[0].value;
+
+          // It sends your real password string across the internet unencrypted
+          console.log("Sending plain text: " + password);
+        });
+    </script>
+  </body>
+</html>

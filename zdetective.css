@@ -1,4 +1,5 @@
-﻿:root {
+﻿/* UNIVARSAL */
+:root {
   --bg: #04070d;
   --bg-2: #0b1017;
   --panel: rgba(13, 18, 25, 0.9);
@@ -198,11 +199,13 @@ a[data-magnetic] {
   filter: brightness(1.08) saturate(1.25);
 }
 
+/*TODO: BODY */
 .game-nav {
   padding: 0.5rem 0.8rem !important;
 }
 
-.game-menu {
+/* .game-menu {
+  size: 0px;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -210,7 +213,7 @@ a[data-magnetic] {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
-}
+} */
 
 .game-menu a {
   padding: 0.35rem 0.65rem;
@@ -669,7 +672,7 @@ a[data-magnetic] {
 .logo {
   font-size: 1.35rem;
   font-weight: 800;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.03em;
   color: #fff;
 }
 
